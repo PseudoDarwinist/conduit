@@ -1,0 +1,136 @@
+:root {
+  /* ============================================
+     CONDUIT DESIGN TOKENS — FIZZY-INSPIRED
+     Warm dark theme with playful golden accents
+     ============================================ */
+
+  /* Fizzy Warm Dark Palette */
+  --fizzy-canvas: oklch(14% 0.02 55);           /* Deep warm black */
+  --fizzy-card-bg: oklch(18% 0.025 50);         /* Card background */
+  --fizzy-card-bg-light: oklch(22% 0.03 48);    /* Input backgrounds */
+  --fizzy-card-bg-hover: oklch(25% 0.035 50);   /* Hover state */
+  --fizzy-border: oklch(28% 0.025 50);          /* Subtle warm borders */
+  --fizzy-border-light: oklch(32% 0.03 52);     /* Lighter borders */
+
+  /* Text Colors - Cream/warm whites */
+  --fizzy-text-primary: oklch(92% 0.02 70);     /* Primary cream */
+  --fizzy-text-secondary: oklch(72% 0.025 60);  /* Secondary warm gray */
+  --fizzy-text-muted: oklch(50% 0.02 55);       /* Muted */
+
+  /* Golden/Amber Accent - Fizzy signature */
+  --fizzy-accent: oklch(72% 0.16 65);           /* Main gold */
+  --fizzy-accent-hover: oklch(78% 0.18 65);     /* Hover gold */
+  --fizzy-accent-muted: oklch(55% 0.10 60);     /* Muted gold */
+
+  /* Legacy ink scale (for compatibility) */
+  --ink-darkest: var(--fizzy-text-primary);
+  --ink-dark: var(--fizzy-text-secondary);
+  --ink-medium: var(--fizzy-text-muted);
+  --ink-light: var(--fizzy-border-light);
+  --ink-lighter: var(--fizzy-border);
+  --ink-lightest: var(--fizzy-card-bg-light);
+
+  /* Canvas */
+  --canvas: var(--fizzy-canvas);
+  --canvas-subtle: var(--fizzy-card-bg);
+
+  /* Semantic Colors - Vibrant for dark bg */
+  --color-blue: oklch(65% 0.22 255);
+  --color-blue-light: oklch(70% 0.24 255);
+  --color-green: oklch(70% 0.20 145);
+  --color-yellow: oklch(82% 0.18 80);
+  --color-red: oklch(65% 0.24 25);
+  --color-violet: oklch(65% 0.24 285);
+  --color-lime: oklch(75% 0.22 130);
+  --color-aqua: oklch(72% 0.16 200);
+  --color-pink: oklch(72% 0.22 350);
+  --color-orange: oklch(75% 0.20 55);
+
+  /* Typography - BOLD and playful */
+  --font-sans: 'SF Pro Display', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+
+  --text-xs: 0.7rem;
+  --text-sm: 0.8rem;
+  --text-base: 0.9rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.5rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  /* Spacing System */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+
+  /* Shadows - Warm toned */
+  --shadow-sm: 0 2px 4px oklch(0% 0 0 / 25%);
+  --shadow-md: 
+    0 4px 12px oklch(0% 0 0 / 35%),
+    0 2px 4px oklch(0% 0 0 / 20%);
+  --shadow-lg: 
+    0 8px 32px oklch(0% 0 0 / 45%),
+    0 4px 8px oklch(0% 0 0 / 25%);
+  --shadow-glow: 0 0 40px oklch(72% 0.16 65 / 20%);
+
+  /* Animation & Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-subtle: cubic-bezier(0.25, 1.25, 0.5, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Durations */
+  --duration-fast: 100ms;
+  --duration-normal: 200ms;
+  --duration-slow: 350ms;
+  --duration-slower: 500ms;
+
+  /* Layout Constants */
+  --header-height: 60px;
+  --status-bar-height: 36px;
+  --column-collapsed: 56px;
+  --column-expanded: min(680px, 50vw);
+  --column-gap: 8px;
+  --ai-panel-width: 380px;
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 24px;
+}
+
+/* Keyframe Animations */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px var(--fizzy-accent); }
+  50% { box-shadow: 0 0 40px var(--fizzy-accent); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

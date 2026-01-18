@@ -1,0 +1,435 @@
+/* ================================================================
+   CONDUIT — FileBrowser (FULL WINDOW - same warm brown styling)
+   Takes entire screen, no card border-radius
+   ================================================================ */
+
+.browser {
+  /* The MAGIC mixed color - server color blended with warm brown */
+  --card-bg-mix: color-mix(in srgb, var(--server-color) 12%, oklch(22% 0.025 55));
+  --card-btn-bg: color-mix(in srgb, var(--server-color) 35%, oklch(22% 0.025 55));
+  --card-btn-hover: color-mix(in srgb, var(--server-color) 45%, oklch(22% 0.025 55));
+  --card-btn-glow: color-mix(in srgb, var(--server-color) 25%, oklch(22% 0.025 55));
+  
+  /* Fizzy warm dark palette */
+  --fizzy-canvas: oklch(18% 0.02 60);
+  --fizzy-card-bg: oklch(22% 0.025 55);
+  --fizzy-card-bg-light: oklch(26% 0.03 50);
+  --fizzy-border: oklch(32% 0.03 55);
+  --fizzy-text-primary: oklch(92% 0.02 70);
+  --fizzy-text-secondary: oklch(70% 0.03 60);
+  --fizzy-text-muted: oklch(55% 0.02 55);
+
+  display: flex;
+  flex-direction: column;
+  /* FULL WINDOW - take all available space */
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  /* WARM BROWN background */
+  background: var(--fizzy-card-bg);
+  /* NO border-radius - full window */
+  border-radius: 0;
+  /* No card shadow */
+  box-shadow: none;
+  overflow: hidden;
+  animation: fadeIn 200ms ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ================================================================
+   HEADER - Same as Add Server card header
+   ================================================================ */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5);
+  /* Gradient with mixed color at top - same as Add Server */
+  background: linear-gradient(
+    to bottom,
+    var(--card-bg-mix),
+    var(--fizzy-card-bg)
+  );
+  cursor: pointer;
+  transition: background 200ms ease;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid var(--fizzy-border);
+  border: none;
+}
+
+.header:hover {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--server-color) 18%, oklch(22% 0.025 55)),
+    var(--fizzy-card-bg)
+  );
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.serverInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.serverName {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--fizzy-text-primary);
+  letter-spacing: -0.02em;
+  cursor: text;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 8px;
+  transition: background 150ms ease;
+}
+
+.serverName:hover {
+  background: var(--fizzy-card-bg-light);
+}
+
+.editIcon {
+  font-size: 0.5em;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.serverName:hover .editIcon {
+  opacity: 0.6;
+}
+
+.serverNameInput {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--fizzy-text-primary);
+  letter-spacing: -0.02em;
+  background: var(--fizzy-card-bg-light);
+  border: 2px solid var(--card-btn-bg);
+  border-radius: 8px;
+  padding: var(--space-1) var(--space-2);
+  outline: none;
+  min-width: 200px;
+  box-shadow: 0 0 15px var(--card-btn-glow);
+}
+
+.statusDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  /* Uses mixed color for glow */
+  background: var(--card-btn-bg);
+  box-shadow: 0 0 12px var(--card-btn-glow);
+  flex-shrink: 0;
+}
+
+.statusDot[data-status="connected"] {
+  background: oklch(72% 0.18 145);
+  box-shadow: 0 0 12px color-mix(in srgb, oklch(72% 0.18 145) 50%, transparent);
+}
+
+.statusDot[data-status="disconnected"] {
+  background: var(--fizzy-text-muted);
+  box-shadow: none;
+}
+
+.statusDot[data-status="connecting"] {
+  background: oklch(80% 0.16 85);
+  box-shadow: 0 0 12px color-mix(in srgb, oklch(80% 0.16 85) 50%, transparent);
+  animation: pulse 1.2s ease infinite;
+}
+
+.statusDot[data-status="error"] {
+  background: oklch(65% 0.24 25);
+  box-shadow: 0 0 12px color-mix(in srgb, oklch(65% 0.24 25) 50%, transparent);
+}
+
+.host {
+  font-size: 0.85rem;
+  color: var(--fizzy-text-muted);
+  font-family: ui-monospace, 'SF Mono', monospace;
+}
+
+.headerStats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+
+.dataSize {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1rem;
+  font-weight: 700;
+  /* Uses mixed button color for accent */
+  color: var(--fizzy-text-primary);
+}
+
+.dataSizeIcon {
+  font-size: 1.2em;
+}
+
+.collapseHint {
+  font-size: 0.7rem;
+  color: var(--fizzy-text-muted);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.header:hover .collapseHint {
+  opacity: 1;
+}
+
+/* ================================================================
+   TOOLBAR - Same style as Add Server card form
+   ================================================================ */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background: var(--fizzy-card-bg);
+  border-bottom: 1px solid var(--fizzy-border);
+}
+
+.navBtn,
+.refreshBtn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--fizzy-card-bg-light);
+  border: 1px solid var(--fizzy-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--fizzy-text-muted);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.navBtn:hover:not(:disabled),
+.refreshBtn:hover {
+  /* Uses mixed button color on hover */
+  background: var(--card-btn-bg);
+  border-color: var(--card-btn-bg);
+  color: var(--fizzy-text-primary);
+  box-shadow: 0 0 15px var(--card-btn-glow);
+}
+
+.navBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.disconnectBtn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--fizzy-card-bg-light);
+  border: 1px solid var(--fizzy-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: oklch(65% 0.24 25);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.disconnectBtn:hover {
+  background: color-mix(in srgb, oklch(65% 0.24 25) 25%, var(--fizzy-card-bg));
+  border-color: oklch(65% 0.24 25);
+}
+
+.pathContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-family: ui-monospace, 'SF Mono', monospace;
+  font-size: 0.85rem;
+  /* Same input style as Add Server card */
+  background: var(--fizzy-card-bg-light);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 8px;
+  border: 1px solid var(--fizzy-border);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.pathPart {
+  display: inline-flex;
+  align-items: center;
+}
+
+.pathSegment {
+  color: var(--fizzy-text-muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: var(--space-1);
+  border-radius: 4px;
+  font: inherit;
+  transition: all 100ms ease;
+}
+
+.pathSegment:hover {
+  color: var(--fizzy-text-primary);
+  background: var(--card-btn-glow);
+}
+
+.pathSegmentCurrent {
+  color: var(--fizzy-text-primary);
+  font-weight: 700;
+}
+
+.pathSeparator {
+  color: var(--fizzy-border);
+  margin: 0 2px;
+}
+
+/* ================================================================
+   COUNT BAR
+   ================================================================ */
+
+.countBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-5);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--fizzy-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--fizzy-card-bg);
+  border-bottom: 1px solid var(--fizzy-border);
+}
+
+.countDivider {
+  opacity: 0.5;
+}
+
+/* ================================================================
+   FILE LIST
+   ================================================================ */
+
+.files {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  background: var(--fizzy-card-bg);
+}
+
+/* ================================================================
+   LOADING STATE
+   ================================================================ */
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  color: var(--fizzy-text-muted);
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--fizzy-border);
+  /* Spinner uses mixed button color */
+  border-top-color: var(--card-btn-bg);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ================================================================
+   ERROR STATE - Same style as Add Server error
+   ================================================================ */
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  margin: var(--space-4) var(--space-5);
+  background: color-mix(in srgb, oklch(60% 0.25 25) 15%, var(--fizzy-card-bg));
+  border: 1px solid color-mix(in srgb, oklch(60% 0.25 25) 40%, transparent);
+  border-radius: 8px;
+}
+
+.errorIcon {
+  font-size: 1.5rem;
+}
+
+.errorContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.errorTitle {
+  font-weight: 700;
+  color: oklch(75% 0.18 25);
+}
+
+.errorMessage {
+  font-size: 0.85rem;
+  color: var(--fizzy-text-muted);
+}
+
+/* ================================================================
+   EMPTY STATE
+   ================================================================ */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  color: var(--fizzy-text-muted);
+}
+
+.emptyIcon {
+  font-size: 64px;
+  opacity: 0.3;
+}
+
+.emptyText {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ================================================================
+   ANIMATIONS
+   ================================================================ */
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}

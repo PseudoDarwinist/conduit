@@ -1,0 +1,11 @@
+/* App Container — Warm dark Fizzy theme */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--fizzy-canvas);
+  background-image: 
+    radial-gradient(ellipse at 0% 0%, oklch(20% 0.03 55 / 50%) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 100%, oklch(18% 0.02 280 / 30%) 0%, transparent 50%);
+}

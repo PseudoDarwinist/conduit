@@ -1,0 +1,115 @@
+/* Header — Warm dark Fizzy theme */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-5);
+  background: var(--fizzy-card-bg);
+  border-bottom: 1px solid var(--fizzy-border);
+  height: var(--header-height);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  -webkit-app-region: drag;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  -webkit-app-region: no-drag;
+  padding-left: 70px;
+}
+
+
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--fizzy-card-bg-light);
+  border: 1px solid var(--fizzy-border);
+  border-radius: var(--border-radius-md);
+  min-width: 340px;
+  cursor: pointer;
+  transition: all 200ms ease;
+  -webkit-app-region: no-drag;
+}
+
+.searchBar:hover {
+  border-color: var(--fizzy-accent);
+  background: var(--fizzy-card-bg-hover);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--fizzy-accent) 15%, transparent);
+}
+
+.searchIcon {
+  color: var(--fizzy-text-muted);
+  font-size: var(--text-md);
+}
+
+.searchText {
+  color: var(--fizzy-text-muted);
+  font-size: var(--text-sm);
+  flex: 1;
+  text-align: left;
+}
+
+.kbd {
+  background: var(--fizzy-card-bg);
+  border: 1px solid var(--fizzy-border-light);
+  padding: 0.2em 0.6em;
+  border-radius: 6px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--fizzy-text-muted);
+  font-family: var(--font-sans);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  -webkit-app-region: no-drag;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 0.6em 1em;
+  background: var(--fizzy-card-bg-light);
+  border: 1px solid var(--fizzy-border);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--text-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 150ms ease;
+  color: var(--fizzy-text-secondary);
+}
+
+.btn:hover {
+  background: var(--fizzy-card-bg-hover);
+  border-color: var(--fizzy-accent);
+  color: var(--fizzy-accent);
+  transform: translateY(-1px);
+}
+
+.btnIcon {
+  padding: 0.6em;
+  border-radius: var(--border-radius-sm);
+}
+
+.btnActive {
+  background: linear-gradient(135deg, var(--color-violet), oklch(60% 0.24 300));
+  border: none;
+  color: white;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color-violet) 50%, transparent);
+}
+
+.btnActive:hover {
+  background: linear-gradient(135deg, var(--color-violet), oklch(65% 0.26 300));
+  filter: brightness(1.1);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--color-violet) 60%, transparent);
+}

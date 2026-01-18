@@ -1,0 +1,216 @@
+/* ================================================================
+   CONDUIT — FileCard (SAME style as Add Server Card items)
+   Warm dark brown, server color only for buttons/accents on hover
+   ================================================================ */
+
+.card {
+  /* Inherit the magic mixed colors from parent FileBrowser */
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 150ms ease;
+  /* Same as form field style in Add Server */
+  background: oklch(26% 0.03 50);
+  border: 1px solid oklch(32% 0.03 55);
+  position: relative;
+}
+
+.card:hover {
+  /* On hover - uses the MIXED server color + brown */
+  background: var(--card-btn-bg, color-mix(in srgb, var(--server-color) 35%, oklch(22% 0.025 55)));
+  border-color: var(--card-btn-bg, color-mix(in srgb, var(--server-color) 35%, oklch(22% 0.025 55)));
+  box-shadow: 0 0 15px var(--card-btn-glow, color-mix(in srgb, var(--server-color) 25%, oklch(22% 0.025 55)));
+  transform: translateX(4px);
+}
+
+.card:active {
+  transform: translateX(2px) scale(0.99);
+}
+
+/* Folder cards - same base, slightly different tint */
+.cardFolder {
+  background: oklch(26% 0.03 50);
+}
+
+.cardFolder:hover {
+  background: var(--card-btn-bg, color-mix(in srgb, var(--server-color) 35%, oklch(22% 0.025 55)));
+  border-color: var(--card-btn-bg, color-mix(in srgb, var(--server-color) 35%, oklch(22% 0.025 55)));
+  box-shadow: 0 0 15px var(--card-btn-glow, color-mix(in srgb, var(--server-color) 25%, oklch(22% 0.025 55)));
+}
+
+/* CRITICAL STATE - Empty files (RED) */
+.cardCritical {
+  background: color-mix(in srgb, oklch(65% 0.24 25) 12%, oklch(26% 0.03 50));
+  border-color: color-mix(in srgb, oklch(65% 0.24 25) 30%, oklch(32% 0.03 55));
+}
+
+.cardCritical:hover {
+  background: color-mix(in srgb, oklch(65% 0.24 25) 25%, oklch(22% 0.025 55));
+  border-color: oklch(65% 0.24 25);
+  box-shadow: 0 0 15px color-mix(in srgb, oklch(65% 0.24 25) 25%, transparent);
+}
+
+/* WARNING STATE - Schema issues (YELLOW) */
+.cardWarning {
+  background: color-mix(in srgb, oklch(80% 0.16 85) 10%, oklch(26% 0.03 50));
+  border-color: color-mix(in srgb, oklch(80% 0.16 85) 25%, oklch(32% 0.03 55));
+}
+
+.cardWarning:hover {
+  background: color-mix(in srgb, oklch(80% 0.16 85) 20%, oklch(22% 0.025 55));
+  border-color: oklch(80% 0.16 85);
+  box-shadow: 0 0 15px color-mix(in srgb, oklch(80% 0.16 85) 25%, transparent);
+}
+
+/* ================================================================
+   FILE ICON
+   ================================================================ */
+
+.icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  font-size: 22px;
+  flex-shrink: 0;
+  background: oklch(22% 0.025 55);
+}
+
+/* ================================================================
+   FILE INFO
+   ================================================================ */
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: oklch(92% 0.02 70);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Issue Badge */
+.badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.2em 0.6em;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+.badgeCritical {
+  background: oklch(65% 0.24 25);
+  color: white;
+  box-shadow: 0 0 8px color-mix(in srgb, oklch(65% 0.24 25) 50%, transparent);
+}
+
+.badgeWarning {
+  background: oklch(80% 0.16 85);
+  color: oklch(25% 0.05 60);
+}
+
+/* Meta row */
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.75rem;
+  color: oklch(55% 0.02 55);
+}
+
+.metaSize {
+  font-weight: 600;
+  color: oklch(70% 0.03 60);
+}
+
+.metaDot {
+  opacity: 0.5;
+}
+
+.metaTime {
+  font-weight: 500;
+}
+
+/* ================================================================
+   ARROW (folder navigation hint)
+   ================================================================ */
+
+.arrow {
+  font-size: 1.1rem;
+  color: oklch(55% 0.02 55);
+  opacity: 0;
+  transition: all 200ms ease;
+  margin-left: auto;
+}
+
+.card:hover .arrow {
+  opacity: 1;
+  transform: translateX(4px);
+  color: oklch(92% 0.02 70);
+}
+
+/* ================================================================
+   AI INSIGHT TOOLTIP
+   ================================================================ */
+
+.aiInsight {
+  position: absolute;
+  bottom: calc(100% + var(--space-1));
+  left: var(--space-2);
+  right: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: color-mix(in srgb, oklch(65% 0.24 300) 15%, oklch(22% 0.025 55));
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: oklch(92% 0.02 70);
+  border: 1px solid color-mix(in srgb, oklch(65% 0.24 300) 30%, oklch(32% 0.03 55));
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all 200ms ease;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.card:hover .aiInsight {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.aiInsightError {
+  background: color-mix(in srgb, oklch(65% 0.24 25) 15%, oklch(22% 0.025 55));
+  border-color: color-mix(in srgb, oklch(65% 0.24 25) 40%, oklch(32% 0.03 55));
+  color: oklch(75% 0.18 25);
+}
+
+.aiInsightIcon {
+  flex-shrink: 0;
+}
+
+.aiInsightText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

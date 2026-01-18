@@ -1,0 +1,56 @@
+/* StatusBar — Warm dark Fizzy theme */
+.statusBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) var(--space-5);
+  background: var(--fizzy-card-bg);
+  border-top: 1px solid var(--fizzy-border);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--fizzy-text-muted);
+  height: var(--status-bar-height);
+}
+
+.section {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dotConnected {
+  background: var(--color-green);
+  box-shadow: 0 0 8px var(--color-green);
+}
+
+.dotDisconnected {
+  background: var(--fizzy-text-muted);
+}
+
+.dotSyncing {
+  background: var(--color-yellow);
+  box-shadow: 0 0 8px var(--color-yellow);
+  animation: pulse 1.5s ease infinite;
+}
+
+.dotError {
+  background: var(--color-red);
+  box-shadow: 0 0 8px var(--color-red);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}

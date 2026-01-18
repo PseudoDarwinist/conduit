@@ -1,0 +1,118 @@
+.container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    user-select: none;
+}
+
+.logoWrapper {
+    position: relative;
+    width: 100px;
+    height: 65px;
+    /* Use the image as a mask to create the shape */
+    -webkit-mask-image: url('../../assets/conduit_horse.png');
+    mask-image: url('../../assets/conduit_horse.png');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    /* Luminance mask treats bright areas as opaque */
+    mask-mode: luminance;
+    -webkit-mask-mode: luminance;
+
+    /* Fallback or background for the mask */
+    background-color: #fff;
+    /* Gallop animation to simulate running motion */
+    animation: gallop 0.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+/* The animated gradient that moves through the logo */
+.gradientBg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(110deg,
+            #ffffff 30%,
+            #a5f3fc 45%,
+            #ffffff 50%,
+            #a5f3fc 55%,
+            #ffffff 70%);
+    background-size: 200% 100%;
+    /* Faster shine to match the running speed */
+    animation: shine 2s linear infinite;
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+@keyframes gallop {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-2px) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    75% {
+        transform: translateY(1px) rotate(1deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+/* Glitch effect layers */
+.logoWrapper::before,
+.logoWrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    display: none;
+    /* Hidden by default, shown in animation */
+}
+
+.text {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.03em;
+    color: #fff;
+    position: relative;
+}
+
+/* Optional: Add a subtle glow to the text */
+.text::after {
+    content: 'Conduit';
+    position: absolute;
+    left: 0;
+    top: 0;
+    filter: blur(8px);
+    opacity: 0.3;
+    background: linear-gradient(to bottom, #fff, #a5f3fc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

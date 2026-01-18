@@ -1,0 +1,26 @@
+/* Add Server Button — Small + like Fizzy */
+.button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 200ms ease;
+  color: var(--fizzy-text-muted);
+  font-size: 28px;
+  font-weight: 300;
+  opacity: 0.6;
+  margin-top: var(--space-4);
+}
+
+.button:hover {
+  color: var(--fizzy-text-primary);
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.button:active {
+  transform: scale(1.1);
+}

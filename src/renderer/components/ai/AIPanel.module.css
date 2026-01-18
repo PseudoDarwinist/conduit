@@ -1,0 +1,212 @@
+/* AI Panel - Following CONDUIT-DESIGN-SPEC.md exactly */
+
+.panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--ai-panel-width);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-violet) 6%, white),
+    white
+  );
+  border-left: 1px solid color-mix(in srgb, var(--color-violet) 20%, var(--ink-lighter));
+  transform: translateX(100%);
+  transition: transform 300ms var(--ease-out-expo);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+}
+
+.panelOpen {
+  transform: translateX(0);
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-violet) 15%, var(--ink-lighter));
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 800;
+  font-size: var(--text-md);
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, var(--color-violet), oklch(60% 0.22 300));
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 14px;
+}
+
+.closeBtn {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid var(--ink-lighter);
+  border-radius: 6px;
+  color: var(--ink-medium);
+  cursor: pointer;
+  transition: all 100ms ease;
+}
+
+.closeBtn:hover {
+  background: var(--canvas-subtle);
+  border-color: var(--ink-light);
+}
+
+/* Content */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-3);
+}
+
+/* Insight Card */
+.insight {
+  background: white;
+  border: 1px solid var(--ink-lighter);
+  border-radius: 10px;
+  padding: var(--space-3);
+  margin-bottom: var(--space-3);
+  box-shadow: var(--shadow-sm);
+  border-left: 3px solid var(--color-blue); /* Default */
+}
+
+.insightCritical {
+  border-left-color: var(--color-red);
+}
+
+.insightWarning {
+  border-left-color: var(--color-yellow);
+}
+
+.insightSuggestion {
+  border-left-color: var(--color-violet);
+}
+
+.insightInfo {
+  border-left-color: var(--color-blue);
+}
+
+.insightTitle {
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--ink-darkest);
+  margin-bottom: var(--space-2);
+}
+
+.insightDescription {
+  font-size: var(--text-sm);
+  color: var(--ink-dark);
+  line-height: 1.5;
+  margin-bottom: var(--space-2);
+}
+
+.insightFiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.fileChip {
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  background: var(--canvas-subtle);
+  padding: 0.2em 0.5em;
+  border-radius: 4px;
+  color: var(--ink-dark);
+}
+
+.moreFiles {
+  font-size: var(--text-xs);
+  color: var(--ink-medium);
+  padding: 0.2em 0.5em;
+}
+
+.actionBtn {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 0.4em 0.8em;
+  background: var(--canvas-subtle);
+  border: 1px solid var(--ink-lighter);
+  border-radius: 6px;
+  color: var(--ink-darkest);
+  cursor: pointer;
+  transition: all 100ms ease;
+}
+
+.actionBtn:hover {
+  background: white;
+  border-color: var(--color-blue);
+  color: var(--color-blue);
+}
+
+/* Input area */
+.inputArea {
+  padding: var(--space-3);
+  border-top: 1px solid color-mix(in srgb, var(--color-violet) 15%, var(--ink-lighter));
+  background: white;
+}
+
+.inputWrapper {
+  display: flex;
+  gap: var(--space-2);
+  background: var(--canvas-subtle);
+  border: 1px solid var(--ink-lighter);
+  border-radius: 10px;
+  padding: var(--space-1);
+}
+
+.inputWrapper:focus-within {
+  border-color: var(--color-violet);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-violet) 15%, transparent);
+}
+
+.input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: var(--text-sm);
+  outline: none;
+  padding: var(--space-2);
+}
+
+.input::placeholder {
+  color: var(--ink-medium);
+}
+
+.sendBtn {
+  background: linear-gradient(135deg, var(--color-violet), oklch(60% 0.22 300));
+  border: none;
+  color: white;
+  padding: 0.5em 0.75em;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 100ms ease;
+}
+
+.sendBtn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.sendBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,460 @@
+/* ================================================================
+   CONDUIT — Folder Treemap
+   Fizzy-warm design with proper treemap layout
+   Exact match to Folder_treemap.md spec
+   ================================================================ */
+
+/* ================================================================
+   VARIABLES — Fizzy Warm Palette
+   ================================================================ */
+
+.container {
+  /* Fizzy warm dark palette */
+  --canvas: oklch(15% 0.02 55);
+  --surface: oklch(19% 0.025 50);
+  --surface-raised: oklch(23% 0.03 48);
+  --surface-glow: oklch(27% 0.035 45);
+  --border: oklch(30% 0.03 50);
+  --border-warm: oklch(35% 0.04 55);
+
+  /* Fizzy accent (golden amber) */
+  --accent: oklch(75% 0.15 70);
+  --accent-glow: oklch(80% 0.12 75);
+
+  /* Folder colors (warm tints) */
+  --folder-amber: oklch(70% 0.14 70);
+  --folder-amber-bg: oklch(28% 0.06 60);
+  --folder-green: oklch(65% 0.14 150);
+  --folder-green-bg: oklch(25% 0.05 150);
+  --folder-blue: oklch(65% 0.14 250);
+  --folder-blue-bg: oklch(25% 0.05 250);
+  --folder-violet: oklch(65% 0.16 290);
+  --folder-violet-bg: oklch(25% 0.06 290);
+  --folder-cyan: oklch(70% 0.12 200);
+  --folder-cyan-bg: oklch(25% 0.04 200);
+  --folder-gray: oklch(55% 0.02 60);
+  --folder-gray-bg: oklch(22% 0.015 60);
+
+  /* Status colors */
+  --status-healthy: oklch(68% 0.16 150);
+  --status-warning: oklch(78% 0.14 85);
+  --status-error: oklch(65% 0.20 30);
+
+  /* Text */
+  --text-primary: oklch(93% 0.02 70);
+  --text-secondary: oklch(75% 0.02 65);
+  --text-muted: oklch(55% 0.015 60);
+  --text-warm: oklch(85% 0.04 70);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+}
+
+.container {
+  flex: 1;
+  overflow-y: visible;
+}
+
+/* ================================================================
+   SECTION TITLE
+   ================================================================ */
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+}
+
+.scanningBadge {
+  padding: var(--space-1) var(--space-2);
+  background: var(--accent);
+  color: var(--canvas);
+  border-radius: 99rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  animation: pulse 1.5s ease infinite;
+}
+
+/* ================================================================
+   TREEMAP GRID
+   ================================================================ */
+
+.treemap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(160px, auto);
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+@media (max-width: 1100px) {
+  .treemap {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .treemap {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================================================
+   FOLDER CARD — Base
+   ================================================================ */
+
+.folderCard {
+  --folder-color: var(--folder-amber);
+  --folder-bg: var(--folder-amber-bg);
+
+  position: relative;
+  border-radius: 20px;
+  padding: var(--space-5);
+  cursor: pointer;
+  transition: all 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--folder-bg), var(--surface));
+}
+
+/* Shine border effect */
+.folderCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, oklch(100% 0 0 / 8%), transparent) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.folderCard:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow:
+    0 20px 40px -10px oklch(0% 0 0 / 40%),
+    0 0 0 1px var(--folder-color);
+}
+
+/* Large card - spans 2 rows */
+.folderCardLg {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+
+/* ================================================================
+   FOLDER CARD — Color Variants
+   ================================================================ */
+
+.folderCardAmber {
+  --folder-color: var(--folder-amber);
+  --folder-bg: var(--folder-amber-bg);
+}
+
+.folderCardGreen {
+  --folder-color: var(--folder-green);
+  --folder-bg: var(--folder-green-bg);
+}
+
+.folderCardBlue {
+  --folder-color: var(--folder-blue);
+  --folder-bg: var(--folder-blue-bg);
+}
+
+.folderCardViolet {
+  --folder-color: var(--folder-violet);
+  --folder-bg: var(--folder-violet-bg);
+}
+
+.folderCardCyan {
+  --folder-color: var(--folder-cyan);
+  --folder-bg: var(--folder-cyan-bg);
+}
+
+.folderCardGray {
+  --folder-color: var(--folder-gray);
+  --folder-bg: var(--folder-gray-bg);
+}
+
+/* ================================================================
+   FOLDER CARD — Inner Elements
+   ================================================================ */
+
+.cardActivity {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 6px;
+}
+
+.cardIcon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-3);
+  filter: drop-shadow(0 4px 8px oklch(0% 0 0 / 30%));
+}
+
+.cardName {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.cardDescription {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: auto;
+}
+
+/* Stats section */
+.cardStats {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.statValue {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--folder-color);
+}
+
+.statLabel {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.statLoading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border);
+  border-top-color: var(--folder-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Health indicators */
+.cardHealth {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.healthPip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.75rem;
+  padding: var(--space-1) var(--space-2);
+  border-radius: 99rem;
+}
+
+.healthDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.healthPipHealthy {
+  background: color-mix(in srgb, var(--status-healthy) 15%, transparent);
+  color: var(--status-healthy);
+}
+
+.healthPipWarning {
+  background: color-mix(in srgb, var(--status-warning) 15%, transparent);
+  color: var(--status-warning);
+}
+
+.healthPipError {
+  background: color-mix(in srgb, var(--status-error) 15%, transparent);
+  color: var(--status-error);
+}
+
+/* ================================================================
+   FILE LIST (For files in the same directory)
+   ================================================================ */
+
+.fileList {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.fileRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+  transition: background 100ms ease;
+  cursor: pointer;
+}
+
+.fileRow:last-child {
+  border-bottom: none;
+}
+
+.fileRow:hover {
+  background: var(--surface-raised);
+}
+
+.fileRowError {
+  background: color-mix(in srgb, var(--status-error) 5%, transparent);
+}
+
+.fileRowError:hover {
+  background: color-mix(in srgb, var(--status-error) 10%, transparent);
+}
+
+.fileRowWarning {
+  background: color-mix(in srgb, var(--status-warning) 5%, transparent);
+}
+
+.fileStatus {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.fileStatusHealthy {
+  background: var(--status-healthy);
+}
+
+.fileStatusWarning {
+  background: var(--status-warning);
+  box-shadow: 0 0 8px var(--status-warning);
+}
+
+.fileStatusError {
+  background: var(--status-error);
+  box-shadow: 0 0 8px var(--status-error);
+  animation: pulse 1.5s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.9); }
+}
+
+.fileInfo {
+  min-width: 0;
+}
+
+.fileName {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fileMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: var(--space-1);
+}
+
+.fileMetaDot {
+  opacity: 0.5;
+}
+
+.fileIssue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  background: color-mix(in srgb, var(--status-error) 15%, transparent);
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--status-error);
+}
+
+.fileIssueWarning {
+  background: color-mix(in srgb, var(--status-warning) 15%, transparent);
+  color: var(--status-warning);
+}
+
+.fileActions {
+  display: flex;
+  gap: var(--space-1);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.fileRow:hover .fileActions {
+  opacity: 1;
+}
+
+.fileAction {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 100ms ease;
+}
+
+.fileAction:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--canvas);
+}
